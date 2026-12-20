@@ -1,4 +1,15 @@
 <!doctype html>
+<!--
+  A Track do Set, protótipo
+  Versão atual: 0.2 (20/12/2026)
+  Histórico:
+  - 0.2: salvar o set inteiro em uma ou mais playlists existentes ou em nova playlist com nome próprio;
+         artistas favoritos no Grátis com 5 fichas e até 3 trocas por mês (Premium ilimitado);
+         primeira tracklist grátis, sem gastar crédito e sem precisar de conta; versão exibida na página.
+  - 0.1: primeira versão do protótipo (hero, como funciona, set de exemplo do Ultra Miami,
+         painel de alertas, recursos, caso Lost, planos e FAQ).
+  Ao editar, suba a versão aqui, no selo do topo e no rodapé.
+-->
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8" />
@@ -76,6 +87,23 @@ section{padding:58px 0 8px;scroll-margin-top:76px}
 .btn:hover{border-color:var(--violet2)}.btn.solid{background:var(--lime);border-color:var(--lime);color:#16200a}.btn.solid:hover{background:#c6ec74}
 .btn.done{background:var(--green-bg);border-color:rgba(61,220,132,.5);color:var(--green)}
 .btn.alert-on{background:var(--amber-bg);border-color:rgba(255,179,64,.55);color:var(--amber)}
+.save-panel{margin-top:16px;background:var(--bg2);border:1px solid rgba(184,227,86,.45);border-radius:16px;padding:20px}
+.save-panel h4{margin:0 0 6px;font-size:1.05rem}
+.save-panel>p{margin:0 0 16px;color:var(--muted);font-size:.93rem}
+.save-panel>p strong{color:var(--text)}
+.save-label{display:block;font-size:.8rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--faint);margin:16px 0 9px}
+.save-label span{text-transform:none;letter-spacing:0;font-weight:600}
+.choice-row{display:flex;flex-wrap:wrap;gap:8px}
+.choice-btn{border:1px solid var(--line);background:var(--card2);color:var(--muted);border-radius:999px;padding:0 16px;min-height:42px;font-weight:700;font-size:.9rem}
+.choice-btn:hover{border-color:var(--violet2);color:var(--text)}
+.choice-btn.active{background:var(--lime);border-color:var(--lime);color:#16200a}
+.save-panel input[type=text]{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--text);padding:12px 14px;font-size:.95rem;min-height:48px;outline:none}
+.save-panel input[type=text]:focus{border-color:var(--violet2)}
+.save-panel input[type=text]::placeholder{color:var(--faint)}
+.save-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.save-actions .btn[disabled]{opacity:.45;cursor:not-allowed}
+.save-summary{margin:14px 0 0;font-size:.9rem;color:var(--green);font-weight:600}
+.save-summary:empty{display:none}
 .alert-count{display:none;margin:14px 2px 0;font-size:.88rem;color:var(--amber);font-weight:600}.alert-count.show{display:block}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 14px}
 .filter-btn{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:0 18px;min-height:42px;font-weight:700;font-size:.9rem}
@@ -177,14 +205,14 @@ section{padding:44px 0 4px}.steps4,.plans,.features{grid-template-columns:1fr}
 </nav></div></header>
 
 <div class="hero" id="topo"><div class="wrap">
-<span class="proto-chip">Protótipo demonstrativo</span>
+<span class="proto-chip">Protótipo demonstrativo · versão 0.2</span>
 <h1>Descubra todas as faixas do set e salve as lançadas na <span class="hl">sua playlist</span></h1>
 <p class="lead">Cole o link do set no YouTube e receba cada faixa com o minuto exato, os artistas, os créditos de remix e o status de lançamento. Funciona para <strong>YouTube Music, Spotify, Deezer e Apple Music</strong>.</p>
 <form class="link-form" id="linkForm">
 <input type="url" id="linkInput" placeholder="Cole o link do set no YouTube" aria-label="Link do set no YouTube" autocomplete="off" />
 <button type="submit" class="btn-primary">Ver tracklist</button>
 </form>
-<p class="hero-note">Neste protótipo, qualquer link mostra o set de exemplo logo abaixo. Nenhum botão salva de verdade ainda.</p>
+<p class="hero-note"><strong>A primeira tracklist é grátis</strong> e não gasta crédito, com ou sem conta. Neste protótipo, qualquer link mostra o set de exemplo logo abaixo.</p>
 <div class="services" aria-label="Serviços de streaming citados">
 <div class="service"><span class="dot" style="background:#ff4e45"></span>YouTube Music<small>streaming</small></div>
 <div class="service"><span class="dot" style="background:#1ed760"></span>Spotify<small>streaming</small></div>
@@ -200,14 +228,14 @@ section{padding:44px 0 4px}.steps4,.plans,.features{grid-template-columns:1fr}
 <div class="steps3">
 <div class="step3"><span class="n">1</span><h3>Cole o link do set</h3><p>Um link do YouTube basta. Não precisa caçar comentário, descrição nem site de tracklist por conta própria.</p></div>
 <div class="step3"><span class="n">2</span><h3>Veja a tracklist com status</h3><p>Cada faixa aparece na ordem em que tocou, com o minuto exato, os artistas, os participantes, o crédito de remix e se já foi lançada ou não.</p></div>
-<div class="step3"><span class="n">3</span><h3>Salve e ative o alerta</h3><p>As lançadas vão para a sua playlist no streaming que você usa. Nas que ainda não saíram, você ativa o alerta e é avisado no lançamento.</p></div>
+<div class="step3"><span class="n">3</span><h3>Salve o set e ative o alerta</h3><p>Salve o set inteiro no seu serviço de streaming favorito, em uma ou mais playlists suas, ou crie uma nova com o nome que você quiser. Nas faixas que ainda não saíram, você ativa o alerta e é avisado no lançamento.</p></div>
 </div>
 <h3 class="flow-title">Por trás de cada ficha</h3>
 <p class="flow-sub">O fluxo completo que o sistema segue antes de entregar a tracklist limpa.</p>
 <div class="steps4">
 <div class="step"><span class="n">01</span><h3>Identifica a faixa</h3><p>Cruzamos os sites de tracklist, como o 1001Tracklists, para saber o que tocou em cada minuto, com artistas, participantes e crédito de remix.</p></div>
 <div class="step"><span class="n">02</span><h3>Verifica se lançou</h3><p>Cada versão é conferida separadamente. Um edit não lançado pode ter a música original já disponível, e a ficha mostra os dois estados.</p></div>
-<div class="step"><span class="n">03</span><h3>Lançou, vai para a playlist</h3><p>Faixa lançada ganha botão de salvar em cada streaming conectado, e o set inteiro pode virar uma playlist de uma vez.</p></div>
+<div class="step"><span class="n">03</span><h3>Lançou, vai para a playlist</h3><p>Faixa lançada ganha botão de salvar em cada streaming conectado. E o set inteiro pode ser salvo de uma vez: você escolhe uma ou mais playlists existentes suas, ou cria uma nova com o nome que quiser, no seu serviço de streaming favorito.</p></div>
 <div class="step"><span class="n">04</span><h3>Não lançou, começa a varredura</h3><p>Procuramos no SoundCloud, nas menções de pre-save dos sites de tracklist e nas páginas oficiais do artista. No SoundCloud, só upload original do artista ou do selo conta como referência. O resto entra marcado como pista, nunca como fonte oficial.</p></div>
 </div>
 </section>
@@ -228,9 +256,31 @@ section{padding:44px 0 4px}.steps4,.plans,.features{grid-template-columns:1fr}
 <div class="progress" role="img" aria-label="13 de 21 faixas já lançadas"><div></div></div>
 <p class="progress-lbl">13 de 21 faixas já estão nos streamings. Status conferido em 17 de dezembro de 2026.</p>
 <div class="set-actions">
-<button type="button" class="btn solid" data-bulk="YouTube Music">Salvar lançadas no YouTube Music</button>
-<button type="button" class="btn" data-bulk="Spotify">Salvar lançadas no Spotify</button>
-<button type="button" class="btn" data-bulk="playlist">Criar playlist do set</button>
+<button type="button" class="btn solid" id="openSaveBtn" aria-expanded="false" aria-controls="savePanel">Salvar o set inteiro</button>
+</div>
+<div class="save-panel" id="savePanel" hidden>
+<h4>Salvar o set inteiro</h4>
+<p>As <strong>13 faixas lançadas</strong> entram na ordem em que tocaram. Escolha o seu serviço de streaming favorito e uma ou mais playlists suas, ou crie uma nova com o nome que você quiser.</p>
+<p class="save-label">Serviço de streaming</p>
+<div class="choice-row" id="serviceChoices" role="group" aria-label="Escolher o serviço de streaming">
+<button type="button" class="choice-btn active" data-service="YouTube Music" aria-pressed="true">YouTube Music</button>
+<button type="button" class="choice-btn" data-service="Spotify" aria-pressed="false">Spotify</button>
+<button type="button" class="choice-btn" data-service="Deezer" aria-pressed="false">Deezer</button>
+<button type="button" class="choice-btn" data-service="Apple Music" aria-pressed="false">Apple Music</button>
+</div>
+<p class="save-label">Suas playlists <span>(exemplos do protótipo, pode escolher mais de uma)</span></p>
+<div class="choice-row" id="playlistChoices" role="group" aria-label="Escolher playlists existentes">
+<button type="button" class="choice-btn" data-playlist="Favoritas do rolê" aria-pressed="false">Favoritas do rolê</button>
+<button type="button" class="choice-btn" data-playlist="Treino" aria-pressed="false">Treino</button>
+<button type="button" class="choice-btn" data-playlist="Sets para rever" aria-pressed="false">Sets para rever</button>
+</div>
+<label class="save-label" for="newPlaylistName">Ou crie uma nova playlist</label>
+<input type="text" id="newPlaylistName" placeholder="Nome da nova playlist, ex.: Ultra Miami 2026" maxlength="60" autocomplete="off" />
+<div class="save-actions">
+<button type="button" class="btn solid" id="confirmSaveBtn" disabled>Salvar nas playlists escolhidas</button>
+<button type="button" class="btn" id="cancelSaveBtn">Cancelar</button>
+</div>
+<p class="save-summary" id="saveSummary" role="status"></p>
 </div>
 <p class="alert-count" id="alertCount"></p>
 </div>
@@ -283,7 +333,7 @@ section{padding:44px 0 4px}.steps4,.plans,.features{grid-template-columns:1fr}
 <div class="feature"><div class="icon" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg></div><h3>Entrada automática na playlist</h3><p>No Premium, a faixa é salva automaticamente em sua playlist assim que lançada, ou conforme a sua configuração.</p></div>
 <div class="feature"><div class="icon" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></div><h3>Status por versão</h3><p>Remix, edit e música original têm status separados. Você salva o que já existe e espera só a versão que falta.</p></div>
 <div class="feature"><div class="icon" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div><h3>Disponibilidade por serviço e formato</h3><p>A ficha mostra onde a faixa está de verdade: música no streaming, só vídeo, ou removida. Sem fingir que está tudo resolvido.</p></div>
-<div class="feature"><div class="icon" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7.5-4.6-9.8-9C.7 8.9 2.6 5 6.2 5c2.2 0 3.7 1.2 5.8 3.4C14.1 6.2 15.6 5 17.8 5c3.6 0 5.5 3.9 4 7-2.3 4.4-9.8 9-9.8 9z"/></svg></div><h3>Artistas favoritos</h3><p>Favorite os DJs que você acompanha e receba aviso quando um set novo deles aparecer, já com a tracklist pronta.</p></div>
+<div class="feature"><div class="icon" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7.5-4.6-9.8-9C.7 8.9 2.6 5 6.2 5c2.2 0 3.7 1.2 5.8 3.4C14.1 6.2 15.6 5 17.8 5c3.6 0 5.5 3.9 4 7-2.3 4.4-9.8 9-9.8 9z"/></svg></div><h3>Artistas favoritos</h3><p>Favorite os DJs que você acompanha e receba aviso quando um set novo deles aparecer, já com a tracklist pronta. No Grátis são 5 fichas de artista, com até 3 trocas por mês. No Premium, sem limite.</p></div>
 <div class="feature"><div class="icon" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Varredura só com upload original</h3><p>No SoundCloud, só upload do artista ou do selo conta como referência. Versão de fã entra marcada como pista, nunca como fonte oficial.</p></div>
 </div>
 
@@ -306,16 +356,18 @@ section{padding:44px 0 4px}.steps4,.plans,.features{grid-template-columns:1fr}
 </section>
 
 <section id="planos" aria-label="Planos">
-<div class="section-head"><h2>Planos</h2><p>Comece grátis com 3 créditos por mês. No Premium, sem limite de tracklists nem de duração, e com a faixa salva automaticamente na sua playlist.</p></div>
+<div class="section-head"><h2>Planos</h2><p>A primeira tracklist é grátis e não gasta crédito, com ou sem conta. Depois, o Grátis tem 3 créditos por mês. No Premium, sem limite de tracklists nem de duração, e com a faixa salva automaticamente na sua playlist.</p></div>
 <div class="narrow"><div class="plans">
 <div class="plan">
 <p class="plan-name">Grátis</p><p class="price">R$ 0</p>
 <p class="price-note">Para conhecer, com créditos mensais.</p>
 <p class="limit-chip">3 créditos por mês · 1 crédito = tracklist de até 2h</p>
 <ul>
+<li><strong>Primeira tracklist grátis</strong>, sem gastar crédito e sem precisar de conta</li>
 <li><strong>3 créditos por mês</strong>, cada um cobre uma tracklist de até 2 horas</li>
 <li>Set mais longo consome mais créditos: um long set de <strong>4 horas gasta 2 créditos</strong> e um de <strong>6 horas gasta os 3 de uma vez</strong></li>
-<li>Salve as faixas lançadas dos sets que você consultou</li>
+<li>Salve o set inteiro em <strong>uma ou mais playlists suas</strong>, ou crie uma nova com o nome que quiser</li>
+<li><strong>5 artistas favoritos</strong> (5 fichas), com até <strong>3 trocas por mês</strong></li>
 <li>Até <strong>3 alertas ativos</strong> de lançamento</li>
 <li><strong>1 serviço de streaming</strong> conectado</li>
 </ul></div>
@@ -324,7 +376,8 @@ section{padding:44px 0 4px}.steps4,.plans,.features{grid-template-columns:1fr}
 <p class="price-note">No cartão de crédito, debitado todo mês, sem você precisar lembrar.</p>
 <ul>
 <li><strong>Tracklists sem limite, de qualquer duração</strong></li>
-<li><strong>Salve sets sem limite</strong></li>
+<li><strong>Salve sets sem limite</strong>, em uma ou mais playlists suas, ou crie novas com o nome que quiser</li>
+<li><strong>Artistas favoritos sem limite</strong>, troque quando quiser</li>
 <li><strong>Alertas ilimitados</strong> de lançamento</li>
 <li>A faixa é salva <strong>automaticamente em sua playlist</strong> assim que lançada, ou conforme a sua configuração</li>
 <li><strong>Conecte quantos serviços de streaming quiser</strong></li>
@@ -340,7 +393,8 @@ section{padding:44px 0 4px}.steps4,.plans,.features{grid-template-columns:1fr}
 <details><summary>E se a faixa ainda não foi lançada?</summary><p>Você ativa o alerta e o sistema acompanha por você. Quando a faixa sair, você é avisado e, no Premium, ela entra automaticamente em sua playlist. Se a música original já estiver disponível, a ficha mostra isso e você pode salvar o original enquanto espera o remix ou o edit.</p></details>
 <details><summary>E se a faixa nem foi identificada?</summary><p>Faixa sem nome entra como ID, com o botão <strong>avisar quando for identificada</strong>. O sistema monitora a identificação nos sites de tracklist e a varredura no SoundCloud. Quando ela ganhar nome, o alerta passa a acompanhar o lançamento.</p></details>
 <details><summary>Quais streamings são suportados?</summary><p>YouTube Music, Spotify, Deezer e Apple Music. No plano Grátis você conecta 1 serviço. No Premium, conecte quantos serviços de streaming quiser.</p></details>
-<details><summary>Por que o grátis tem limite de créditos?</summary><p>Porque destrinchar set custa processamento, e set longo custa mais. No Grátis são <strong>3 créditos por mês</strong>, cada um cobrindo uma tracklist de até 2 horas. Um long set de 4 horas gasta 2 créditos, e um de 6 horas gasta os 3 de uma vez. Quem ouve set toda semana resolve no Premium, por R$ 14,90 por mês.</p></details>
+<details><summary>Como funcionam os artistas favoritos no Grátis?</summary><p>Você tem <strong>5 fichas</strong> de artista favorito e recebe aviso quando um set novo de qualquer um deles aparecer. Quer trocar alguém? Pode fazer até <strong>3 trocas por mês</strong>. No Premium, os artistas favoritos são <strong>ilimitados</strong> e você troca quando quiser.</p></details>
+<details><summary>Por que o grátis tem limite de créditos?</summary><p>Porque destrinchar set custa processamento, e set longo custa mais. A <strong>primeira tracklist é grátis</strong> e não conta nos créditos, independente de você criar conta ou não. Depois dela, no Grátis são <strong>3 créditos por mês</strong>, cada um cobrindo uma tracklist de até 2 horas. Um long set de 4 horas gasta 2 créditos, e um de 6 horas gasta os 3 de uma vez. Quem ouve set toda semana resolve no Premium, por R$ 14,90 por mês.</p></details>
 <details><summary>Posso cancelar quando quiser?</summary><p>Pode. O Premium é mensal no cartão de crédito, debitado todo mês, e o cancelamento vale a partir do ciclo seguinte. Sem multa e sem fidelidade.</p></details>
 </div>
 <div class="final-cta">
@@ -353,6 +407,7 @@ section{padding:44px 0 4px}.steps4,.plans,.features{grid-template-columns:1fr}
 <footer>
 <span class="brand"><span class="brand-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span>A Track do Set</span>
 <span>Nome provisório. Protótipo demonstrativo para validar interesse. Nenhum botão salva de verdade ainda.</span>
+<span>Versão 0.2 · atualizado em 20 de dezembro de 2026</span>
 </footer>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -436,15 +491,53 @@ btn.classList.add("active");var f=btn.getAttribute("data-filter"),visible=0;
 listEl.querySelectorAll(".track").forEach(function(row){var show=f==="todas"||row.getAttribute("data-group")===f;row.style.display=show?"":"none";if(show)visible++});
 document.getElementById("emptyMsg").style.display=visible===0?"block":"none";
 })});
-document.querySelectorAll("[data-bulk]").forEach(function(btn){btn.addEventListener("click",function(){
-var kind=btn.getAttribute("data-bulk");
-if(kind==="playlist")showToast("<strong>Protótipo:</strong> no sistema real, uma playlist do set seria criada com as 13 faixas lançadas, na ordem em que tocaram.");
-else showToast("<strong>Protótipo:</strong> no sistema real, as 13 faixas lançadas entrariam na sua playlist do "+kind+".");
+var savePanel=document.getElementById("savePanel"),openSaveBtn=document.getElementById("openSaveBtn"),
+confirmSaveBtn=document.getElementById("confirmSaveBtn"),newPlaylistName=document.getElementById("newPlaylistName"),
+saveSummary=document.getElementById("saveSummary"),selectedService="YouTube Music";
+function chosenPlaylists(){
+var names=[];
+document.querySelectorAll("#playlistChoices .choice-btn.active").forEach(function(b){names.push(b.getAttribute("data-playlist"))});
+var novo=newPlaylistName.value.trim();
+if(novo)names.push(novo);
+return names;
+}
+function refreshSave(){
+var names=chosenPlaylists();
+confirmSaveBtn.disabled=names.length===0;
+confirmSaveBtn.textContent=names.length>1?"Salvar nas "+names.length+" playlists escolhidas":"Salvar na playlist escolhida";
+}
+openSaveBtn.addEventListener("click",function(){
+var abrir=savePanel.hidden;
+savePanel.hidden=!abrir;
+openSaveBtn.setAttribute("aria-expanded",abrir?"true":"false");
+if(abrir)refreshSave();
+});
+document.getElementById("cancelSaveBtn").addEventListener("click",function(){
+savePanel.hidden=true;openSaveBtn.setAttribute("aria-expanded","false");
+});
+document.querySelectorAll("#serviceChoices .choice-btn").forEach(function(btn){btn.addEventListener("click",function(){
+document.querySelectorAll("#serviceChoices .choice-btn").forEach(function(b){b.classList.remove("active");b.setAttribute("aria-pressed","false")});
+btn.classList.add("active");btn.setAttribute("aria-pressed","true");
+selectedService=btn.getAttribute("data-service");
 })});
+document.querySelectorAll("#playlistChoices .choice-btn").forEach(function(btn){btn.addEventListener("click",function(){
+var on=btn.classList.toggle("active");
+btn.setAttribute("aria-pressed",on?"true":"false");
+refreshSave();
+})});
+newPlaylistName.addEventListener("input",refreshSave);
+confirmSaveBtn.addEventListener("click",function(){
+var names=chosenPlaylists();
+if(!names.length)return;
+var lista=names.map(function(n){return esc(n)}).join(", ");
+saveSummary.textContent="Set salvo no "+selectedService+": "+names.join(", ")+".";
+openSaveBtn.textContent="✓ Set salvo, salvar em outra playlist";
+showToast("<strong>Protótipo:</strong> no sistema real, as 13 faixas lançadas do set entrariam no "+selectedService+", nas playlists: "+lista+".");
+});
 document.getElementById("linkForm").addEventListener("submit",function(e){
 e.preventDefault();
 document.getElementById("exemplo").scrollIntoView({behavior:"smooth",block:"start"});
-showToast("<strong>Protótipo:</strong> no sistema real, o link colado geraria a tracklist daquele set. Aqui vai o set de exemplo.");
+showToast("<strong>Protótipo:</strong> no sistema real, o link colado geraria a tracklist daquele set, e a primeira não gastaria crédito. Aqui vai o set de exemplo.");
 });
 var lostSave=document.getElementById("lostSaveBtn");
 lostSave.addEventListener("click",function(){
