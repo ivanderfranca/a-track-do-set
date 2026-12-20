@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>A Track do Set: descubra as faixas do set</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root{--bg:#070812;--bg2:#0c0d1d;--card:#12132a;--card2:#171936;--line:#26284d;--text:#f4f4fb;--muted:#b3b4cc;--faint:#8385a3;--violet:#7c63ff;--violet2:#9d8cff;--lime:#b8e356;--green:#3ddc84;--green-bg:rgba(61,220,132,.12);--amber:#ffb340;--amber-bg:rgba(255,179,64,.12);--red:#ff6b6b;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Archivo",system-ui,-apple-system,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input{font:inherit}button{cursor:pointer}a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}.narrow{max-width:880px;margin:0 auto}
+.topbar{position:sticky;top:0;z-index:40;background:rgba(7,8,18,.88);backdrop-filter:blur(14px);border-bottom:1px solid rgba(38,40,77,.7)}
+.topbar-in{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
+.brand-bars{display:flex;align-items:flex-end;gap:2.5px;height:20px}
+.brand-bars span{width:4px;border-radius:2px;background:var(--violet2)}
+.brand-bars span:nth-child(1){height:8px}.brand-bars span:nth-child(2){height:16px;background:var(--lime)}.brand-bars span:nth-child(3){height:11px}.brand-bars span:nth-child(4){height:20px}
+nav.main{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+nav.main a{text-decoration:none;color:var(--muted);font-weight:600;font-size:.93rem;padding:9px 12px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
+nav.main a:hover{color:var(--text);background:var(--card2)}
+nav.main a.cta{background:#fff;color:#0a0a18;font-weight:800;padding:9px 18px}
+nav.main a.cta:hover{background:var(--lime)}
+.hero{position:relative;text-align:center;padding:64px 0 54px;background:radial-gradient(900px 480px at 50% -80px,rgba(124,99,255,.38),transparent 65%),radial-gradient(700px 420px at 85% 30%,rgba(61,220,132,.10),transparent 60%),linear-gradient(180deg,#141338 0%,var(--bg) 88%)}
+.proto-chip{display:inline-flex;font-size:.72rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--amber);border:1px solid rgba(255,179,64,.45);background:var(--amber-bg);padding:6px 12px;border-radius:999px}
+.hero h1{margin:22px auto 16px;max-width:820px;font-size:clamp(2.15rem,6.2vw,3.9rem);line-height:1.06;letter-spacing:-.03em;font-weight:900}
+.hero h1 .hl{color:var(--lime)}
+.hero .lead{margin:0 auto 30px;max-width:660px;color:var(--muted);font-size:1.08rem}
+.hero .lead strong{color:var(--text)}
+.link-form{display:flex;gap:8px;max-width:680px;margin:0 auto;background:rgba(255,255,255,.08);border:1px solid rgba(157,140,255,.45);border-radius:999px;padding:7px;text-align:left}
+.link-form input{flex:1;min-width:0;background:transparent;border:0;outline:none;color:var(--text);padding:10px 16px;font-size:1rem;min-height:46px}
+.link-form input::placeholder{color:var(--faint)}
+.btn-primary{background:var(--violet);color:#fff;border:0;border-radius:999px;font-weight:800;padding:0 28px;min-height:50px;white-space:nowrap}
+.btn-primary:hover{background:#8d74ff}
+.hero-note{margin:14px auto 0;font-size:.86rem;color:var(--faint)}
+.services{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:760px;margin:38px auto 0}
+.service{background:rgba(27,28,61,.72);border:1px solid rgba(157,140,255,.22);border-radius:20px;min-height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:16px 10px;font-weight:800}
+.service small{font-weight:600;color:var(--faint);font-size:.74rem;letter-spacing:.05em;text-transform:uppercase}
+.service .dot{width:10px;height:10px;border-radius:50%}
+.trust{margin:26px auto 0;color:var(--faint);font-size:.88rem}.trust strong{color:var(--muted)}
+section{padding:58px 0 8px;scroll-margin-top:76px}
+.section-head{text-align:center;max-width:680px;margin:0 auto 34px}
+.section-head h2{margin:0 0 10px;font-size:clamp(1.7rem,4.4vw,2.4rem);letter-spacing:-.025em;line-height:1.12;font-weight:900}
+.section-head p{margin:0;color:var(--muted)}
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.step3{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 24px;position:relative}
+.step3::before{content:"";position:absolute;top:0;left:24px;right:24px;height:4px;border-radius:0 0 6px 6px;background:var(--violet)}
+.step3:nth-child(2)::before{background:var(--lime)}.step3:nth-child(3)::before{background:var(--green)}
+.step3 .n{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;background:var(--card2);border:1px solid var(--line);font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--violet2);margin-bottom:16px}
+.step3 h3{margin:0 0 9px;font-size:1.12rem;letter-spacing:-.015em}.step3 p{margin:0;color:var(--muted);font-size:.95rem}
+.flow-title{margin:44px 0 6px;font-size:1.25rem;letter-spacing:-.02em;font-weight:800;text-align:center}
+.flow-sub{margin:0 auto 22px;color:var(--muted);font-size:.95rem;text-align:center;max-width:600px}
+.steps4{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.step{background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.step .n{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--lime);font-size:.85rem;display:block;margin-bottom:10px}
+.step h3{margin:0 0 8px;font-size:1.02rem}.step p{margin:0;color:var(--muted);font-size:.92rem}
+.set-head{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px}
+.set-kicker{font-size:.75rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--violet2);margin:0 0 8px}
+.set-head h3{margin:0 0 6px;font-size:clamp(1.45rem,4.2vw,2rem);letter-spacing:-.02em;line-height:1.14}
+.set-meta{margin:0;color:var(--muted);font-size:.95rem}
+.set-note{margin:16px 0 0;padding:12px 14px;border-radius:12px;background:var(--bg2);border:1px solid var(--line);font-size:.9rem;color:var(--muted)}
+.set-note strong{color:var(--text)}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 14px}
+.stat{flex:1 1 120px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.stat .num{font-size:1.7rem;font-weight:900;line-height:1}.stat .lbl{font-size:.8rem;color:var(--muted);margin-top:5px}
+.stat.green .num{color:var(--green)}.stat.amber .num{color:var(--amber)}
+.progress{height:8px;border-radius:99px;background:#23234a;overflow:hidden}.progress>div{height:100%;width:61.9%;background:var(--green);border-radius:99px}
+.progress-lbl{font-size:.8rem;color:var(--faint);margin:8px 2px 0}
+.set-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{border:1px solid var(--line);background:var(--card2);color:var(--text);border-radius:999px;font-weight:700;font-size:.92rem;padding:0 20px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn:hover{border-color:var(--violet2)}.btn.solid{background:var(--lime);border-color:var(--lime);color:#16200a}.btn.solid:hover{background:#c6ec74}
+.btn.done{background:var(--green-bg);border-color:rgba(61,220,132,.5);color:var(--green)}
+.btn.alert-on{background:var(--amber-bg);border-color:rgba(255,179,64,.55);color:var(--amber)}
+.alert-count{display:none;margin:14px 2px 0;font-size:.88rem;color:var(--amber);font-weight:600}.alert-count.show{display:block}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 14px}
+.filter-btn{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:0 18px;min-height:42px;font-weight:700;font-size:.9rem}
+.filter-btn.active{background:var(--text);color:#0a0a18;border-color:var(--text)}.filter-btn .count{opacity:.65;font-weight:500}
+.tracklist{display:flex;flex-direction:column;gap:8px}
+.track{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:30px 92px 1fr auto;gap:6px 14px;align-items:center}
+.track-num{font-family:"IBM Plex Mono",monospace;color:var(--faint);font-size:.85rem;text-align:right}
+.ts{font-family:"IBM Plex Mono",monospace;font-size:.88rem;font-weight:600;color:var(--violet2);text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:36px}
+.ts:hover{text-decoration:underline}.track-main{min-width:0}
+.track-title{font-weight:700;overflow-wrap:anywhere}.track-artists{color:var(--muted);font-size:.9rem;overflow-wrap:anywhere}
+.track-note{color:var(--faint);font-size:.82rem;margin-top:3px}
+.track-side{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.pill{font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.pill.green{color:var(--green);background:var(--green-bg)}.pill.amber{color:var(--amber);background:var(--amber-bg)}.pill.gray{color:var(--muted);background:rgba(179,180,204,.14)}
+.track-btns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.mini-btn{border:1px solid var(--line);background:var(--card2);color:var(--text);border-radius:999px;font-size:.8rem;font-weight:700;padding:0 13px;min-height:38px;display:inline-flex;align-items:center;gap:6px}
+.mini-btn:hover{border-color:var(--violet2)}.mini-btn.done{background:var(--green-bg);border-color:rgba(61,220,132,.5);color:var(--green)}
+.mini-btn.alert-on{background:var(--amber-bg);border-color:rgba(255,179,64,.55);color:var(--amber)}
+.version-box{grid-column:1/-1;margin-top:8px;padding:14px 16px;background:var(--bg2);border:1px dashed rgba(255,179,64,.45);border-radius:14px}
+.version-box h4{margin:0 0 6px;font-size:.92rem}.version-box p{margin:0 0 12px;color:var(--muted);font-size:.9rem}
+.version-box .track-btns{justify-content:flex-start}
+.empty-msg{display:none;color:var(--muted);text-align:center;padding:28px 0}.list-foot{color:var(--faint);font-size:.82rem;margin:14px 2px 0}
+.panel-shell{background:linear-gradient(160deg,#2a2670,#171936 55%);border:1px solid rgba(157,140,255,.4);border-radius:28px;padding:16px;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.panel{background:#0d0e22;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.panel-top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:16px 20px;border-bottom:1px solid var(--line)}
+.panel-top .ttl{font-weight:800;display:flex;align-items:center;gap:10px}.panel-top .live{width:9px;height:9px;border-radius:50%;background:var(--green)}
+.panel-stats{display:flex;gap:26px;text-align:center}.panel-stats .num{font-weight:900;font-size:1.25rem;line-height:1}
+.panel-stats .lbl{font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-top:4px}
+.panel-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px 20px;border-bottom:1px solid rgba(38,40,77,.65)}
+.panel-row:last-child{border-bottom:0}.panel-row.featured{background:linear-gradient(90deg,rgba(124,99,255,.34),rgba(124,99,255,.10))}
+.panel-row .main{min-width:0}.panel-row .over{font-size:.74rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin:0 0 4px}
+.over.green{color:var(--green)}.over.amber{color:var(--amber)}.over.gray{color:var(--faint)}
+.panel-row h3{margin:0;font-size:1.05rem;overflow-wrap:anywhere}.panel-row .sub{margin:3px 0 0;color:var(--muted);font-size:.88rem}
+.panel-tag{flex:none;font-size:.78rem;font-weight:800;border-radius:999px;padding:8px 14px;white-space:nowrap}
+.panel-tag.green{background:var(--green);color:#07140c}.panel-tag.amber{background:var(--amber-bg);color:var(--amber);border:1px solid rgba(255,179,64,.5)}
+.panel-tag.gray{background:rgba(179,180,204,.14);color:var(--muted);border:1px solid var(--line)}
+.panel-note{margin:14px 4px 0;color:var(--faint);font-size:.84rem;text-align:center}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.feature{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.feature .icon{width:44px;height:44px;border-radius:13px;background:var(--card2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--lime);margin-bottom:16px}
+.feature h3{margin:0 0 8px;font-size:1.04rem}.feature p{margin:0;color:var(--muted);font-size:.92rem}
+.lost-card{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px}
+.lost-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px}
+.lost-head h3{margin:0 0 4px;font-size:1.3rem}.lost-head .from{color:var(--muted);font-size:.9rem;margin:0}
+.lost-card>p{color:var(--muted);font-size:.96rem}
+.avail{display:flex;flex-direction:column;gap:8px;margin:18px 0}
+.avail-row{display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.avail-row .svc{font-weight:700}.avail-row .fmt{color:var(--muted);font-size:.88rem;text-align:right}
+.avail-row .fmt.bad{color:var(--red)}.avail-row .fmt.mid{color:var(--amber)}
+.lost-actions{display:flex;flex-wrap:wrap;gap:10px}
+.plans{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px}
+.plan.featured{border-color:var(--violet);background:linear-gradient(170deg,#1d1b45,var(--card2) 60%)}
+.plan .plan-name{font-weight:800;letter-spacing:.05em;text-transform:uppercase;font-size:.8rem;color:var(--muted);margin:0 0 10px}
+.plan.featured .plan-name{color:var(--violet2)}
+.plan .price{font-size:2.1rem;font-weight:900;letter-spacing:-.03em;line-height:1;margin:0 0 4px}
+.plan .price small{font-size:.9rem;font-weight:600;color:var(--muted)}
+.plan .price-note{color:var(--faint);font-size:.84rem;margin:0 0 18px}
+.plan ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:11px}
+.plan li{color:var(--muted);font-size:.94rem;padding-left:24px;position:relative}
+.plan li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800}
+.plan li strong{color:var(--text)}
+.plan .limit-chip{display:inline-flex;font-size:.8rem;font-weight:800;color:var(--amber);background:var(--amber-bg);border:1px solid rgba(255,179,64,.45);border-radius:999px;padding:6px 12px;margin:0 0 16px}
+.faq{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 20px}
+.faq summary{cursor:pointer;font-weight:700;padding:18px 28px 18px 0;position:relative;list-style:none;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:2px;top:50%;transform:translateY(-50%);font-size:1.3rem;color:var(--violet2)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:0 0 18px;color:var(--muted);font-size:.94rem}.faq details p strong{color:var(--text)}
+.final-cta{text-align:center;background:radial-gradient(640px 300px at 50% 0,rgba(124,99,255,.32),transparent 65%),var(--card);border:1px solid var(--line);border-radius:28px;padding:44px 24px;margin-top:58px}
+.final-cta h2{margin:0 0 10px;font-size:clamp(1.6rem,4.2vw,2.2rem);letter-spacing:-.025em;font-weight:900}
+.final-cta p{margin:0 auto 24px;color:var(--muted);max-width:520px}
+footer{margin-top:52px;border-top:1px solid var(--line);padding:26px 0 42px;color:var(--faint);font-size:.86rem;display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center}
+footer .brand{color:var(--muted);font-size:.92rem}
+.toast{position:fixed;left:50%;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,16px);width:min(560px,calc(100vw - 32px));background:#1e1e3e;border:1px solid var(--violet);color:var(--text);border-radius:16px;padding:14px 18px;font-size:.92rem;opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;z-index:60;box-shadow:0 18px 44px rgba(0,0,0,.55)}
+.toast.show{opacity:1;transform:translate(-50%,0)}.toast strong{color:var(--lime)}
+@media (max-width:820px){.features{grid-template-columns:repeat(2,1fr)}.steps3{grid-template-columns:1fr}}
+@media (max-width:640px){
+.topbar-in{justify-content:center}nav.main{justify-content:center}nav.main a{padding:8px 9px;font-size:.88rem}
+.hero{padding:44px 0}.link-form{flex-direction:column;border-radius:22px}.link-form input{text-align:center}.btn-primary{width:100%}
+.services{grid-template-columns:repeat(2,1fr)}.service{min-height:82px}
+section{padding:44px 0 4px}.steps4,.plans,.features{grid-template-columns:1fr}
+.track{grid-template-columns:26px 1fr}.track .ts{grid-column:2;grid-row:1}.track-main{grid-column:1/-1;grid-row:2}
+.track-num{grid-column:1;grid-row:1;align-self:center;padding-top:0}.track-side{grid-column:1/-1;grid-row:3;align-items:flex-start}
+.track-side .track-btns{justify-content:flex-start}
+.set-head,.lost-card,.plan{padding:20px}.set-actions .btn,.lost-actions .btn{flex:1 1 100%}
+.panel-shell{padding:10px;border-radius:22px}.panel-row{flex-direction:column;align-items:flex-start;gap:10px;padding:16px}
+.panel-top{padding:14px 16px}.panel-stats{gap:18px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast{transition:none}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+<a class="brand" href="#topo"><span class="brand-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span>A Track do Set</a>
+<nav class="main" aria-label="Seções da página">
+<a href="#como-funciona">Como funciona</a><a href="#exemplo">Exemplo</a><a href="#planos">Planos</a><a href="#duvidas">Dúvidas</a><a class="cta" href="#exemplo">Ver exemplo</a>
+</nav></div></header>
+
+<div class="hero" id="topo"><div class="wrap">
+<span class="proto-chip">Protótipo demonstrativo</span>
+<h1>Descubra todas as faixas do set e salve as lançadas na <span class="hl">sua playlist</span></h1>
+<p class="lead">Cole o link do set no YouTube e receba cada faixa com o minuto exato, os artistas, os créditos de remix e o status de lançamento. Funciona para <strong>YouTube Music, Spotify, Deezer e Apple Music</strong>.</p>
+<form class="link-form" id="linkForm">
+<input type="url" id="linkInput" placeholder="Cole o link do set no YouTube" aria-label="Link do set no YouTube" autocomplete="off" />
+<button type="submit" class="btn-primary">Ver tracklist</button>
+</form>
+<p class="hero-note">Neste protótipo, qualquer link mostra o set de exemplo logo abaixo. Nenhum botão salva de verdade ainda.</p>
+<div class="services" aria-label="Serviços de streaming citados">
+<div class="service"><span class="dot" style="background:#ff4e45"></span>YouTube Music<small>streaming</small></div>
+<div class="service"><span class="dot" style="background:#1ed760"></span>Spotify<small>streaming</small></div>
+<div class="service"><span class="dot" style="background:#a238ff"></span>Deezer<small>streaming</small></div>
+<div class="service"><span class="dot" style="background:#fa2d48"></span>Apple Music<small>streaming</small></div>
+</div>
+<p class="trust"><strong>Protótipo demonstrativo</strong> para validar interesse, com um set real destrinchado como exemplo.</p>
+</div></div>
+
+<main class="wrap">
+<section id="como-funciona" aria-label="Como funciona">
+<div class="section-head"><h2>Como funciona</h2><p>Três passos entre o set que você ouviu e a playlist com as faixas que você quer guardar.</p></div>
+<div class="steps3">
+<div class="step3"><span class="n">1</span><h3>Cole o link do set</h3><p>Um link do YouTube basta. Não precisa caçar comentário, descrição nem site de tracklist por conta própria.</p></div>
+<div class="step3"><span class="n">2</span><h3>Veja a tracklist com status</h3><p>Cada faixa aparece na ordem em que tocou, com o minuto exato, os artistas, os participantes, o crédito de remix e se já foi lançada ou não.</p></div>
+<div class="step3"><span class="n">3</span><h3>Salve e ative o alerta</h3><p>As lançadas vão para a sua playlist no streaming que você usa. Nas que ainda não saíram, você ativa o alerta e é avisado no lançamento.</p></div>
+</div>
+<h3 class="flow-title">Por trás de cada ficha</h3>
+<p class="flow-sub">O fluxo completo que o sistema segue antes de entregar a tracklist limpa.</p>
+<div class="steps4">
+<div class="step"><span class="n">01</span><h3>Identifica a faixa</h3><p>Cruzamos os sites de tracklist, como o 1001Tracklists, para saber o que tocou em cada minuto, com artistas, participantes e crédito de remix.</p></div>
+<div class="step"><span class="n">02</span><h3>Verifica se lançou</h3><p>Cada versão é conferida separadamente. Um edit não lançado pode ter a música original já disponível, e a ficha mostra os dois estados.</p></div>
+<div class="step"><span class="n">03</span><h3>Lançou, vai para a playlist</h3><p>Faixa lançada ganha botão de salvar em cada streaming conectado, e o set inteiro pode virar uma playlist de uma vez.</p></div>
+<div class="step"><span class="n">04</span><h3>Não lançou, começa a varredura</h3><p>Procuramos no SoundCloud, nas menções de pre-save dos sites de tracklist e nas páginas oficiais do artista. No SoundCloud, só upload original do artista ou do selo conta como referência. O resto entra marcado como pista, nunca como fonte oficial.</p></div>
+</div>
+</section>
+
+<section id="exemplo" aria-label="Exemplo de tracklist">
+<div class="section-head"><h2>Um set real, destrinchado</h2><p>Este é o resultado que você recebe. Toque no minuto de qualquer faixa para abrir o vídeo naquele ponto.</p></div>
+<div class="narrow">
+<div class="set-head">
+<p class="set-kicker">Set de exemplo</p>
+<h3>Vintage Culture, Live @ Ultra Music Festival Miami 2026</h3>
+<p class="set-meta">Resistance Megastructure · 27 de março de 2026 · duração de 1:29:04</p>
+<p class="set-note"><strong>Curiosidade do set:</strong> o Max Styler entra no palco na faixa 9, e o meio da apresentação vira quase um b2b surpresa.</p>
+<div class="stats">
+<div class="stat"><div class="num">21</div><div class="lbl">faixas no set</div></div>
+<div class="stat green"><div class="num">13</div><div class="lbl">já lançadas</div></div>
+<div class="stat amber"><div class="num">8</div><div class="lbl">não lançadas ou não identificadas</div></div>
+</div>
+<div class="progress" role="img" aria-label="13 de 21 faixas já lançadas"><div></div></div>
+<p class="progress-lbl">13 de 21 faixas já estão nos streamings. Status conferido em 17 de dezembro de 2026.</p>
+<div class="set-actions">
+<button type="button" class="btn solid" data-bulk="YouTube Music">Salvar lançadas no YouTube Music</button>
+<button type="button" class="btn" data-bulk="Spotify">Salvar lançadas no Spotify</button>
+<button type="button" class="btn" data-bulk="playlist">Criar playlist do set</button>
+</div>
+<p class="alert-count" id="alertCount"></p>
+</div>
+<div class="filters" role="group" aria-label="Filtrar faixas">
+<button type="button" class="filter-btn active" data-filter="todas">Todas <span class="count">21</span></button>
+<button type="button" class="filter-btn" data-filter="lancadas">Lançadas <span class="count">13</span></button>
+<button type="button" class="filter-btn" data-filter="nao">Não lançadas <span class="count">8</span></button>
+</div>
+<div class="tracklist" id="tracklist"></div>
+<p class="empty-msg" id="emptyMsg">Nenhuma faixa neste filtro.</p>
+<p class="list-foot">Os botões de streaming e de alerta são simulados neste protótipo.</p>
+</div>
+</section>
+
+<section aria-label="Painel de alertas">
+<div class="section-head"><h2>Seus alertas em um só lugar</h2><p>Acompanhe as faixas que você está esperando e saiba na hora quando uma delas sair.</p></div>
+<div class="narrow">
+<div class="panel-shell"><div class="panel">
+<div class="panel-top">
+<span class="ttl"><span class="live" aria-hidden="true"></span>Seus alertas</span>
+<div class="panel-stats">
+<div><div class="num">3</div><div class="lbl">acompanhando</div></div>
+<div><div class="num">1</div><div class="lbl">já lançou</div></div>
+<div><div class="num">2</div><div class="lbl">aguardando</div></div>
+</div></div>
+<div class="panel-row featured"><div class="main">
+<p class="over green">Acabou de lançar</p>
+<h3>Somebody Told Me (Solomun Remix)</h3>
+<p class="sub">The Killers · lançada em 18 de dezembro de 2026 · entrou na sua playlist</p>
+</div><span class="panel-tag green">Na playlist</span></div>
+<div class="panel-row"><div class="main">
+<p class="over amber">Aguardando lançamento</p>
+<h3>Rubin (Victor Ruiz Remix)</h3>
+<p class="sub">Oliver Huntemann &amp; Stephan Bodzin · do set do Ultra Miami, aos 04:30</p>
+</div><span class="panel-tag amber">Alerta ativo</span></div>
+<div class="panel-row"><div class="main">
+<p class="over gray">Aguardando identificação</p>
+<h3>ID do set do Ultra Miami</h3>
+<p class="sub">Faixa 18, aos 01:15:40 · monitorando os sites de tracklist e o SoundCloud</p>
+</div><span class="panel-tag gray">Monitorando</span></div>
+</div></div>
+<p class="panel-note">Prévia simulada do painel, com exemplos reais. O remix do Solomun é o caso de um alerta que já funcionou: a ID de ontem virou faixa na playlist.</p>
+</div>
+</section>
+
+<section aria-label="Recursos">
+<div class="section-head"><h2>Feito para quem ouve set toda semana</h2><p>Os detalhes que fazem diferença quando a faixa que você quer ainda não tem nome, data ou link.</p></div>
+<div class="features">
+<div class="feature"><div class="icon" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg></div><h3>Alerta de lançamento</h3><p>Ative o alerta na faixa não lançada e seja avisado no dia em que ela sair, sem precisar ficar procurando.</p></div>
+<div class="feature"><div class="icon" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg></div><h3>Entrada automática na playlist</h3><p>No Premium, a faixa é salva automaticamente em sua playlist assim que lançada, ou conforme a sua configuração.</p></div>
+<div class="feature"><div class="icon" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></div><h3>Status por versão</h3><p>Remix, edit e música original têm status separados. Você salva o que já existe e espera só a versão que falta.</p></div>
+<div class="feature"><div class="icon" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div><h3>Disponibilidade por serviço e formato</h3><p>A ficha mostra onde a faixa está de verdade: música no streaming, só vídeo, ou removida. Sem fingir que está tudo resolvido.</p></div>
+<div class="feature"><div class="icon" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7.5-4.6-9.8-9C.7 8.9 2.6 5 6.2 5c2.2 0 3.7 1.2 5.8 3.4C14.1 6.2 15.6 5 17.8 5c3.6 0 5.5 3.9 4 7-2.3 4.4-9.8 9-9.8 9z"/></svg></div><h3>Artistas favoritos</h3><p>Favorite os DJs que você acompanha e receba aviso quando um set novo deles aparecer, já com a tracklist pronta.</p></div>
+<div class="feature"><div class="icon" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Varredura só com upload original</h3><p>No SoundCloud, só upload do artista ou do selo conta como referência. Versão de fã entra marcada como pista, nunca como fonte oficial.</p></div>
+</div>
+
+<div class="lost-card">
+<div class="lost-head"><div>
+<h3>Gabss &amp; Vintage Culture, Lost</h3>
+<p class="from">E quando a faixa some dos streamings? Ficha de exemplo do set do Só Track Boa.</p>
+</div><span class="pill gray">Removida dos streamings</span></div>
+<p>A faixa foi lançada, mas depois saiu do Spotify por questões de direitos da música original do Frank Ocean. No YouTube ela existe só como vídeo, e não como música no YouTube Music. A ficha mostra a disponibilidade por serviço e por formato, sem fingir que está tudo resolvido.</p>
+<div class="avail">
+<div class="avail-row"><span class="svc">Spotify</span><span class="fmt bad">Removida por direitos</span></div>
+<div class="avail-row"><span class="svc">YouTube</span><span class="fmt mid">Só o vídeo, sem faixa oficial</span></div>
+<div class="avail-row"><span class="svc">YouTube Music</span><span class="fmt bad">Não está como música</span></div>
+</div>
+<div class="lost-actions">
+<button type="button" class="btn" id="lostSaveBtn">Salvar o vídeo agora</button>
+<button type="button" class="btn" id="lostAlertBtn">Avisar se a faixa oficial voltar</button>
+</div>
+</div>
+</section>
+
+<section id="planos" aria-label="Planos">
+<div class="section-head"><h2>Planos</h2><p>Comece grátis com 3 créditos por mês. No Premium, sem limite de tracklists nem de duração, e com a faixa salva automaticamente na sua playlist.</p></div>
+<div class="narrow"><div class="plans">
+<div class="plan">
+<p class="plan-name">Grátis</p><p class="price">R$ 0</p>
+<p class="price-note">Para conhecer, com créditos mensais.</p>
+<p class="limit-chip">3 créditos por mês · 1 crédito = tracklist de até 2h</p>
+<ul>
+<li><strong>3 créditos por mês</strong>, cada um cobre uma tracklist de até 2 horas</li>
+<li>Set mais longo consome mais créditos: um long set de <strong>4 horas gasta 2 créditos</strong> e um de <strong>6 horas gasta os 3 de uma vez</strong></li>
+<li>Salve as faixas lançadas dos sets que você consultou</li>
+<li>Até <strong>3 alertas ativos</strong> de lançamento</li>
+<li><strong>1 serviço de streaming</strong> conectado</li>
+</ul></div>
+<div class="plan featured">
+<p class="plan-name">Premium</p><p class="price">R$ 14,90 <small>por mês</small></p>
+<p class="price-note">No cartão de crédito, debitado todo mês, sem você precisar lembrar.</p>
+<ul>
+<li><strong>Tracklists sem limite, de qualquer duração</strong></li>
+<li><strong>Salve sets sem limite</strong></li>
+<li><strong>Alertas ilimitados</strong> de lançamento</li>
+<li>A faixa é salva <strong>automaticamente em sua playlist</strong> assim que lançada, ou conforme a sua configuração</li>
+<li><strong>Conecte quantos serviços de streaming quiser</strong></li>
+</ul></div>
+</div></div>
+</section>
+
+<section id="duvidas" aria-label="Dúvidas frequentes">
+<div class="section-head"><h2>Dúvidas frequentes</h2><p>Respostas diretas, do jeito que a ficha de cada faixa também é.</p></div>
+<div class="faq">
+<details open><summary>O que é o A Track do Set?</summary><p>É um serviço que transforma o link de um set de DJ no YouTube em uma tracklist completa: cada faixa na ordem em que tocou, com o minuto exato, os artistas, os participantes, o crédito de remix e o status de lançamento. As lançadas você salva na sua playlist. As que ainda não saíram, você acompanha com alerta.</p></details>
+<details><summary>Como funciona?</summary><p>Você cola o link do set, o sistema identifica as faixas cruzando os sites de tracklist, como o 1001Tracklists, e verifica nos streamings se cada versão já foi lançada. Lançada ganha botão de salvar. Não lançada entra em varredura no SoundCloud, nas menções de pre-save e nas páginas oficiais do artista.</p></details>
+<details><summary>E se a faixa ainda não foi lançada?</summary><p>Você ativa o alerta e o sistema acompanha por você. Quando a faixa sair, você é avisado e, no Premium, ela entra automaticamente em sua playlist. Se a música original já estiver disponível, a ficha mostra isso e você pode salvar o original enquanto espera o remix ou o edit.</p></details>
+<details><summary>E se a faixa nem foi identificada?</summary><p>Faixa sem nome entra como ID, com o botão <strong>avisar quando for identificada</strong>. O sistema monitora a identificação nos sites de tracklist e a varredura no SoundCloud. Quando ela ganhar nome, o alerta passa a acompanhar o lançamento.</p></details>
+<details><summary>Quais streamings são suportados?</summary><p>YouTube Music, Spotify, Deezer e Apple Music. No plano Grátis você conecta 1 serviço. No Premium, conecte quantos serviços de streaming quiser.</p></details>
+<details><summary>Por que o grátis tem limite de créditos?</summary><p>Porque destrinchar set custa processamento, e set longo custa mais. No Grátis são <strong>3 créditos por mês</strong>, cada um cobrindo uma tracklist de até 2 horas. Um long set de 4 horas gasta 2 créditos, e um de 6 horas gasta os 3 de uma vez. Quem ouve set toda semana resolve no Premium, por R$ 14,90 por mês.</p></details>
+<details><summary>Posso cancelar quando quiser?</summary><p>Pode. O Premium é mensal no cartão de crédito, debitado todo mês, e o cancelamento vale a partir do ciclo seguinte. Sem multa e sem fidelidade.</p></details>
+</div>
+<div class="final-cta">
+<h2>Colou o set. Saiu a tracklist.</h2>
+<p>Veja o exemplo completo do Ultra Miami e imagine isso com os sets que você ouve toda semana.</p>
+<a class="btn solid" href="#exemplo">Ver o set de exemplo</a>
+</div>
+</section>
+
+<footer>
+<span class="brand"><span class="brand-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span>A Track do Set</span>
+<span>Nome provisório. Protótipo demonstrativo para validar interesse. Nenhum botão salva de verdade ainda.</span>
+</footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+var VIDEO="https://www.youtube.com/watch?v=xXRjglkAmq8";
+var TRACKS=[
+{ts:"00:00",sec:0,artists:"Vintage Culture, Nariman & rhys from the sticks",title:"Think Too Much",status:"lancada"},
+{ts:"04:30",sec:270,artists:"Oliver Huntemann & Stephan Bodzin",title:"Rubin (Victor Ruiz Remix)",status:"nao",note:"Remix ainda não lançado. A música original, de 2009, já foi lançada."},
+{ts:"09:20",sec:560,artists:"Vintage Culture & Volkoder",title:"Hands Up",status:"lancada"},
+{ts:"13:55",sec:835,artists:"Vintage Culture & Volkoder",title:"Rave",status:"nao"},
+{ts:"18:00",sec:1080,artists:"Green Velvet & Harvard Bass",title:"Lazer Beams (Adam Beyer & Massano Remix)",status:"lancada"},
+{ts:"21:45",sec:1305,artists:"Bolth",title:"Voilà",status:"nao"},
+{ts:"26:00",sec:1560,artists:"Volkoder",title:"My House",status:"lancada"},
+{ts:"30:40",sec:1840,artists:"Vintage Culture",title:"Do You",status:"lancada"},
+{ts:"34:50",sec:2090,artists:"Max Styler",title:"You & Me (Vintage Culture Remix)",status:"lancada",note:"É aqui que o Max Styler entra no palco."},
+{ts:"39:40",sec:2380,artists:"Max Styler & Greggio",title:"Oldskool Flavor",status:"lancada"},
+{ts:"43:50",sec:2630,artists:"Max Styler, Vintage Culture & Ali Love",title:"Freaky 1",status:"lancada"},
+{ts:"48:00",sec:2880,artists:"Adam Beyer",title:"Close Your Eyes",status:"lancada"},
+{ts:"52:40",sec:3160,artists:"ANNA & Vintage Culture",title:"Feel The Rhythm",status:"lancada"},
+{ts:"56:20",sec:3380,artists:"Vintage Culture & Mila Journée",title:"Malabaris",status:"lancada"},
+{ts:"01:01:30",sec:3690,artists:"GREG 99 & MARCKENZO",title:"Deep Desire",status:"lancada"},
+{ts:"01:05:45",sec:3945,artists:"Marc Houle",title:"Funky Bassline (Beltran Remix)",status:"lancada"},
+{ts:"01:11:30",sec:4290,artists:"Vintage Culture, Bhaskar & Meca ft. The Vic",title:"Tina (Doriann Remix)",status:"nao",note:"Remix ainda não lançado. A música original já foi lançada."},
+{ts:"01:15:40",sec:4540,artists:"ID",title:"ID",status:"id",note:"Enquanto não tem nome, o sistema monitora a identificação nos sites de tracklist e a varredura no SoundCloud. Quando for identificada, o alerta passa a acompanhar o lançamento."},
+{ts:"01:18:40",sec:4720,artists:"Vintage Culture & Greggio",title:"Let Me Tell You",status:"nao"},
+{ts:"01:22:20",sec:4940,artists:"Vintage Culture, Sevenn & Kevin Brauer",title:"Sally",status:"nao"},
+{ts:"01:25:45",sec:5145,artists:"MGMT",title:"Time To Pretend (ANNA Edit)",status:"nao",versionBox:true}
+];
+var playIcon='<svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.5v9l8-4.5z" fill="currentColor"/></svg>';
+var bellIcon='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg>';
+var listEl=document.getElementById("tracklist"),toastEl=document.getElementById("toast"),toastTimer=null,activeAlerts=0;
+function showToast(html){toastEl.innerHTML=html;toastEl.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove("show")},4200)}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function updateAlertCount(){var el=document.getElementById("alertCount");if(activeAlerts>0){el.textContent=activeAlerts===1?"1 alerta ativado neste protótipo. No sistema real, a faixa entraria sozinha na sua playlist no dia do lançamento.":activeAlerts+" alertas ativados neste protótipo. No sistema real, as faixas entrariam sozinhas na sua playlist no dia do lançamento.";el.classList.add("show")}else{el.classList.remove("show")}}
+function pillFor(t){if(t.status==="lancada")return '<span class="pill green">Lançada</span>';if(t.status==="id")return '<span class="pill gray">Não identificada</span>';return '<span class="pill amber">Não lançada</span>'}
+function buttonsFor(t,i){
+if(t.versionBox)return "";
+if(t.status==="lancada")return '<div class="track-btns"><button type="button" class="mini-btn save-btn" data-service="YouTube Music" data-track="'+i+'">YouTube Music</button><button type="button" class="mini-btn save-btn" data-service="Spotify" data-track="'+i+'">Spotify</button></div>';
+if(t.status==="id")return '<div class="track-btns"><button type="button" class="mini-btn identify-btn" data-track="'+i+'">'+bellIcon+'Avisar quando for identificada</button></div>';
+return '<div class="track-btns"><button type="button" class="mini-btn alert-btn" data-track="'+i+'">'+bellIcon+'Avisar quando lançar</button></div>';
+}
+function render(){
+var html="";
+TRACKS.forEach(function(t,i){
+var group=t.status==="lancada"?"lancadas":"nao";
+html+='<article class="track" data-group="'+group+'"><span class="track-num">'+(i+1)+'</span>';
+html+='<a class="ts" href="'+VIDEO+"&t="+t.sec+'s" target="_blank" rel="noopener" aria-label="Abrir o vídeo do set em '+t.ts+'">'+playIcon+t.ts+'</a>';
+html+='<div class="track-main"><div class="track-title">'+esc(t.title)+'</div><div class="track-artists">'+esc(t.artists)+'</div>'+(t.note?'<div class="track-note">'+esc(t.note)+'</div>':"")+'</div>';
+html+='<div class="track-side">'+pillFor(t)+buttonsFor(t,i)+'</div>';
+if(t.versionBox){html+='<div class="version-box"><h4>Status por versão</h4><p>O edit da ANNA ainda não foi lançado, mas a música original do MGMT, de 2008, já está nos streamings. Você pode salvar o original agora e ativar o alerta para o edit.</p><div class="track-btns"><button type="button" class="mini-btn" id="mgmtSaveBtn">Salvar o original de 2008</button><button type="button" class="mini-btn alert-btn" data-track="'+i+'">'+bellIcon+'Avisar quando o edit lançar</button></div></div>'}
+html+='</article>';
+});
+listEl.innerHTML=html;bindTrackButtons();
+}
+function bindTrackButtons(){
+listEl.querySelectorAll(".save-btn").forEach(function(btn){btn.addEventListener("click",function(){
+var t=TRACKS[Number(btn.getAttribute("data-track"))],service=btn.getAttribute("data-service");
+if(btn.classList.contains("done")){btn.classList.remove("done");btn.textContent=service;showToast("<strong>Protótipo:</strong> "+esc(t.title)+" sairia da sua playlist no "+service+".")}
+else{btn.classList.add("done");btn.textContent="✓ "+service;showToast("<strong>Protótipo:</strong> no sistema real, "+esc(t.title)+" entraria na sua playlist do "+service+" agora.")}
+})});
+listEl.querySelectorAll(".alert-btn").forEach(function(btn){btn.addEventListener("click",function(){
+var t=TRACKS[Number(btn.getAttribute("data-track"))],isEdit=t.versionBox;
+if(btn.classList.contains("alert-on")){btn.classList.remove("alert-on");btn.innerHTML=bellIcon+(isEdit?"Avisar quando o edit lançar":"Avisar quando lançar");activeAlerts--;showToast("<strong>Protótipo:</strong> alerta de "+esc(t.title)+" desligado.")}
+else{btn.classList.add("alert-on");btn.innerHTML=bellIcon+"Alerta ativado";activeAlerts++;showToast("<strong>Protótipo:</strong> no sistema real, você seria avisado no lançamento de "+esc(t.title)+" e a faixa entraria sozinha na sua playlist.")}
+updateAlertCount();
+})});
+listEl.querySelectorAll(".identify-btn").forEach(function(btn){btn.addEventListener("click",function(){
+if(btn.classList.contains("alert-on")){btn.classList.remove("alert-on");btn.innerHTML=bellIcon+"Avisar quando for identificada";showToast("<strong>Protótipo:</strong> monitoramento de identificação desta ID desligado.")}
+else{btn.classList.add("alert-on");btn.innerHTML=bellIcon+"Monitorando identificação";showToast("<strong>Protótipo:</strong> no sistema real, você seria avisado quando esta ID for identificada. A partir daí, o alerta passa a acompanhar o lançamento.")}
+})});
+var mgmtSave=document.getElementById("mgmtSaveBtn");
+if(mgmtSave){mgmtSave.addEventListener("click",function(){
+if(mgmtSave.classList.contains("done")){mgmtSave.classList.remove("done");mgmtSave.textContent="Salvar o original de 2008"}
+else{mgmtSave.classList.add("done");mgmtSave.textContent="✓ Original salvo";showToast("<strong>Protótipo:</strong> no sistema real, o Time To Pretend original, de 2008, entraria na sua playlist agora. O alerta cuida do edit da ANNA.")}
+})}
+}
+render();
+document.querySelectorAll(".filter-btn").forEach(function(btn){btn.addEventListener("click",function(){
+document.querySelectorAll(".filter-btn").forEach(function(b){b.classList.remove("active")});
+btn.classList.add("active");var f=btn.getAttribute("data-filter"),visible=0;
+listEl.querySelectorAll(".track").forEach(function(row){var show=f==="todas"||row.getAttribute("data-group")===f;row.style.display=show?"":"none";if(show)visible++});
+document.getElementById("emptyMsg").style.display=visible===0?"block":"none";
+})});
+document.querySelectorAll("[data-bulk]").forEach(function(btn){btn.addEventListener("click",function(){
+var kind=btn.getAttribute("data-bulk");
+if(kind==="playlist")showToast("<strong>Protótipo:</strong> no sistema real, uma playlist do set seria criada com as 13 faixas lançadas, na ordem em que tocaram.");
+else showToast("<strong>Protótipo:</strong> no sistema real, as 13 faixas lançadas entrariam na sua playlist do "+kind+".");
+})});
+document.getElementById("linkForm").addEventListener("submit",function(e){
+e.preventDefault();
+document.getElementById("exemplo").scrollIntoView({behavior:"smooth",block:"start"});
+showToast("<strong>Protótipo:</strong> no sistema real, o link colado geraria a tracklist daquele set. Aqui vai o set de exemplo.");
+});
+var lostSave=document.getElementById("lostSaveBtn");
+lostSave.addEventListener("click",function(){
+if(lostSave.classList.contains("done")){lostSave.classList.remove("done");lostSave.textContent="Salvar o vídeo agora"}
+else{lostSave.classList.add("done");lostSave.textContent="✓ Vídeo salvo";showToast("<strong>Protótipo:</strong> no sistema real, o vídeo de Lost ficaria salvo para você ouvir enquanto a faixa oficial não volta.")}
+});
+var lostAlert=document.getElementById("lostAlertBtn");
+lostAlert.addEventListener("click",function(){
+if(lostAlert.classList.contains("alert-on")){lostAlert.classList.remove("alert-on");lostAlert.textContent="Avisar se a faixa oficial voltar";activeAlerts--}
+else{lostAlert.classList.add("alert-on");lostAlert.textContent="✓ Alerta ativado";activeAlerts++;showToast("<strong>Protótipo:</strong> no sistema real, você seria avisado se Lost voltasse oficialmente aos streamings.")}
+updateAlertCount();
+});
+</script>
+</body>
+</html>
