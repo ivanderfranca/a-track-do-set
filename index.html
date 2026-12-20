@@ -1,8 +1,10 @@
 <!doctype html>
 <!--
   A Track do Set, protótipo
-  Versão atual: 0.2 (20/12/2026)
+  Versão atual: 0.3 (20/12/2026)
   Histórico:
+  - 0.3: textos dos planos enxutos e diretos, primeira consulta de tracklist grátis,
+         pagamento no cartão ou Pix, favicon na barra do navegador.
   - 0.2: salvar o set inteiro em uma ou mais playlists existentes ou em nova playlist com nome próprio;
          artistas favoritos no Grátis com 5 fichas e até 3 trocas por mês (Premium ilimitado);
          primeira tracklist grátis, sem gastar crédito e sem precisar de conta; versão exibida na página.
@@ -15,7 +17,8 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<link rel="icon" href="data:," />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070812'/%3E%3Crect x='11' y='34' width='7' height='18' rx='3' fill='%239d8cff'/%3E%3Crect x='22' y='20' width='7' height='32' rx='3' fill='%23b8e356'/%3E%3Crect x='33' y='28' width='7' height='24' rx='3' fill='%239d8cff'/%3E%3Crect x='44' y='12' width='7' height='40' rx='3' fill='%239d8cff'/%3E%3C/svg%3E" />
+<meta name="theme-color" content="#070812" />
 <title>A Track do Set: descubra as faixas do set</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -39,7 +42,7 @@ nav.main a.cta{background:#fff;color:#0a0a18;font-weight:800;padding:9px 18px}
 nav.main a.cta:hover{background:var(--lime)}
 .hero{position:relative;text-align:center;padding:64px 0 54px;background:radial-gradient(900px 480px at 50% -80px,rgba(124,99,255,.38),transparent 65%),radial-gradient(700px 420px at 85% 30%,rgba(61,220,132,.10),transparent 60%),linear-gradient(180deg,#141338 0%,var(--bg) 88%)}
 .proto-chip{display:inline-flex;font-size:.72rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--amber);border:1px solid rgba(255,179,64,.45);background:var(--amber-bg);padding:6px 12px;border-radius:999px}
-.hero h1{margin:22px auto 16px;max-width:820px;font-size:clamp(2.15rem,6.2vw,3.9rem);line-height:1.06;letter-spacing:-.03em;font-weight:900}
+.hero h1{margin:30px auto 24px;max-width:820px;font-size:clamp(2.15rem,6.2vw,3.9rem);line-height:1.18;letter-spacing:-.015em;font-weight:900}
 .hero h1 .hl{color:var(--lime)}
 .hero .lead{margin:0 auto 30px;max-width:660px;color:var(--muted);font-size:1.08rem}
 .hero .lead strong{color:var(--text)}
@@ -205,14 +208,14 @@ section{padding:44px 0 4px}.steps4,.plans,.features{grid-template-columns:1fr}
 </nav></div></header>
 
 <div class="hero" id="topo"><div class="wrap">
-<span class="proto-chip">Protótipo demonstrativo · versão 0.2</span>
+<span class="proto-chip">Protótipo demonstrativo · versão 0.3</span>
 <h1>Descubra todas as faixas do set e salve as lançadas na <span class="hl">sua playlist</span></h1>
 <p class="lead">Cole o link do set no YouTube e receba cada faixa com o minuto exato, os artistas, os créditos de remix e o status de lançamento. Funciona para <strong>YouTube Music, Spotify, Deezer e Apple Music</strong>.</p>
 <form class="link-form" id="linkForm">
 <input type="url" id="linkInput" placeholder="Cole o link do set no YouTube" aria-label="Link do set no YouTube" autocomplete="off" />
 <button type="submit" class="btn-primary">Ver tracklist</button>
 </form>
-<p class="hero-note"><strong>A primeira tracklist é grátis</strong> e não gasta crédito, com ou sem conta. Neste protótipo, qualquer link mostra o set de exemplo logo abaixo.</p>
+<p class="hero-note"><strong>Primeira consulta de tracklist grátis.</strong> Neste protótipo, qualquer link mostra o set de exemplo logo abaixo.</p>
 <div class="services" aria-label="Serviços de streaming citados">
 <div class="service"><span class="dot" style="background:#ff4e45"></span>YouTube Music<small>streaming</small></div>
 <div class="service"><span class="dot" style="background:#1ed760"></span>Spotify<small>streaming</small></div>
@@ -330,10 +333,10 @@ section{padding:44px 0 4px}.steps4,.plans,.features{grid-template-columns:1fr}
 <div class="section-head"><h2>Feito para quem ouve set toda semana</h2><p>Os detalhes que fazem diferença quando a faixa que você quer ainda não tem nome, data ou link.</p></div>
 <div class="features">
 <div class="feature"><div class="icon" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg></div><h3>Alerta de lançamento</h3><p>Ative o alerta na faixa não lançada e seja avisado no dia em que ela sair, sem precisar ficar procurando.</p></div>
-<div class="feature"><div class="icon" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg></div><h3>Entrada automática na playlist</h3><p>No Premium, a faixa é salva automaticamente em sua playlist assim que lançada, ou conforme a sua configuração.</p></div>
+<div class="feature"><div class="icon" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg></div><h3>Entrada automática na playlist</h3><p>No Premium, a faixa é salva automaticamente em sua playlist assim que lançada, ou conforme você quiser.</p></div>
 <div class="feature"><div class="icon" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></div><h3>Status por versão</h3><p>Remix, edit e música original têm status separados. Você salva o que já existe e espera só a versão que falta.</p></div>
 <div class="feature"><div class="icon" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div><h3>Disponibilidade por serviço e formato</h3><p>A ficha mostra onde a faixa está de verdade: música no streaming, só vídeo, ou removida. Sem fingir que está tudo resolvido.</p></div>
-<div class="feature"><div class="icon" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7.5-4.6-9.8-9C.7 8.9 2.6 5 6.2 5c2.2 0 3.7 1.2 5.8 3.4C14.1 6.2 15.6 5 17.8 5c3.6 0 5.5 3.9 4 7-2.3 4.4-9.8 9-9.8 9z"/></svg></div><h3>Artistas favoritos</h3><p>Favorite os DJs que você acompanha e receba aviso quando um set novo deles aparecer, já com a tracklist pronta. No Grátis são 5 fichas de artista, com até 3 trocas por mês. No Premium, sem limite.</p></div>
+<div class="feature"><div class="icon" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7.5-4.6-9.8-9C.7 8.9 2.6 5 6.2 5c2.2 0 3.7 1.2 5.8 3.4C14.1 6.2 15.6 5 17.8 5c3.6 0 5.5 3.9 4 7-2.3 4.4-9.8 9-9.8 9z"/></svg></div><h3>Artistas favoritos</h3><p>Favorite os DJs que você acompanha e receba aviso quando um set novo deles aparecer, já com a tracklist pronta. No Grátis, escolha até 5 artistas favoritos e faça até 3 alterações por mês. No Premium, sem limite.</p></div>
 <div class="feature"><div class="icon" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Varredura só com upload original</h3><p>No SoundCloud, só upload do artista ou do selo conta como referência. Versão de fã entra marcada como pista, nunca como fonte oficial.</p></div>
 </div>
 
@@ -356,30 +359,27 @@ section{padding:44px 0 4px}.steps4,.plans,.features{grid-template-columns:1fr}
 </section>
 
 <section id="planos" aria-label="Planos">
-<div class="section-head"><h2>Planos</h2><p>A primeira tracklist é grátis e não gasta crédito, com ou sem conta. Depois, o Grátis tem 3 créditos por mês. No Premium, sem limite de tracklists nem de duração, e com a faixa salva automaticamente na sua playlist.</p></div>
+<div class="section-head"><h2>Planos</h2><p>Primeira consulta de tracklist grátis. No Premium, sem limite de tracklists nem de duração.</p></div>
 <div class="narrow"><div class="plans">
 <div class="plan">
 <p class="plan-name">Grátis</p><p class="price">R$ 0</p>
 <p class="price-note">Para conhecer, com créditos mensais.</p>
-<p class="limit-chip">3 créditos por mês · 1 crédito = tracklist de até 2h</p>
+<p class="limit-chip">3 créditos por mês</p>
 <ul>
-<li><strong>Primeira tracklist grátis</strong>, sem gastar crédito e sem precisar de conta</li>
-<li><strong>3 créditos por mês</strong>, cada um cobre uma tracklist de até 2 horas</li>
-<li>Set mais longo consome mais créditos: um long set de <strong>4 horas gasta 2 créditos</strong> e um de <strong>6 horas gasta os 3 de uma vez</strong></li>
+<li><strong>Primeira consulta de tracklist grátis</strong></li>
+<li>Você tem <strong>3 créditos por mês</strong>. Cada crédito vale uma tracklist de até 2 horas</li>
 <li>Salve o set inteiro em <strong>uma ou mais playlists suas</strong>, ou crie uma nova com o nome que quiser</li>
-<li><strong>5 artistas favoritos</strong> (5 fichas), com até <strong>3 trocas por mês</strong></li>
-<li>Até <strong>3 alertas ativos</strong> de lançamento</li>
-<li><strong>1 serviço de streaming</strong> conectado</li>
+<li>Escolha até <strong>5 artistas favoritos</strong> e faça até <strong>3 alterações por mês</strong></li>
 </ul></div>
 <div class="plan featured">
 <p class="plan-name">Premium</p><p class="price">R$ 14,90 <small>por mês</small></p>
-<p class="price-note">No cartão de crédito, debitado todo mês, sem você precisar lembrar.</p>
+<p class="price-note">Pague no cartão ou Pix.</p>
 <ul>
 <li><strong>Tracklists sem limite, de qualquer duração</strong></li>
 <li><strong>Salve sets sem limite</strong>, em uma ou mais playlists suas, ou crie novas com o nome que quiser</li>
 <li><strong>Artistas favoritos sem limite</strong>, troque quando quiser</li>
 <li><strong>Alertas ilimitados</strong> de lançamento</li>
-<li>A faixa é salva <strong>automaticamente em sua playlist</strong> assim que lançada, ou conforme a sua configuração</li>
+<li>A faixa é salva <strong>automaticamente em sua playlist</strong> assim que lançada, ou conforme você quiser</li>
 <li><strong>Conecte quantos serviços de streaming quiser</strong></li>
 </ul></div>
 </div></div>
@@ -393,9 +393,9 @@ section{padding:44px 0 4px}.steps4,.plans,.features{grid-template-columns:1fr}
 <details><summary>E se a faixa ainda não foi lançada?</summary><p>Você ativa o alerta e o sistema acompanha por você. Quando a faixa sair, você é avisado e, no Premium, ela entra automaticamente em sua playlist. Se a música original já estiver disponível, a ficha mostra isso e você pode salvar o original enquanto espera o remix ou o edit.</p></details>
 <details><summary>E se a faixa nem foi identificada?</summary><p>Faixa sem nome entra como ID, com o botão <strong>avisar quando for identificada</strong>. O sistema monitora a identificação nos sites de tracklist e a varredura no SoundCloud. Quando ela ganhar nome, o alerta passa a acompanhar o lançamento.</p></details>
 <details><summary>Quais streamings são suportados?</summary><p>YouTube Music, Spotify, Deezer e Apple Music. No plano Grátis você conecta 1 serviço. No Premium, conecte quantos serviços de streaming quiser.</p></details>
-<details><summary>Como funcionam os artistas favoritos no Grátis?</summary><p>Você tem <strong>5 fichas</strong> de artista favorito e recebe aviso quando um set novo de qualquer um deles aparecer. Quer trocar alguém? Pode fazer até <strong>3 trocas por mês</strong>. No Premium, os artistas favoritos são <strong>ilimitados</strong> e você troca quando quiser.</p></details>
-<details><summary>Por que o grátis tem limite de créditos?</summary><p>Porque destrinchar set custa processamento, e set longo custa mais. A <strong>primeira tracklist é grátis</strong> e não conta nos créditos, independente de você criar conta ou não. Depois dela, no Grátis são <strong>3 créditos por mês</strong>, cada um cobrindo uma tracklist de até 2 horas. Um long set de 4 horas gasta 2 créditos, e um de 6 horas gasta os 3 de uma vez. Quem ouve set toda semana resolve no Premium, por R$ 14,90 por mês.</p></details>
-<details><summary>Posso cancelar quando quiser?</summary><p>Pode. O Premium é mensal no cartão de crédito, debitado todo mês, e o cancelamento vale a partir do ciclo seguinte. Sem multa e sem fidelidade.</p></details>
+<details><summary>Como funcionam os artistas favoritos no Grátis?</summary><p>Escolha até <strong>5 artistas favoritos</strong> e receba aviso quando um set novo de qualquer um deles aparecer. Você pode fazer até <strong>3 alterações por mês</strong>. No Premium, os artistas favoritos são <strong>ilimitados</strong> e você altera quando quiser.</p></details>
+<details><summary>Por que o grátis tem limite de créditos?</summary><p>Porque destrinchar set custa processamento. A <strong>primeira consulta de tracklist é grátis</strong>. Depois dela, você tem <strong>3 créditos por mês</strong>, e cada crédito vale uma tracklist de até 2 horas. Quem ouve set toda semana resolve no Premium, por R$ 14,90 por mês.</p></details>
+<details><summary>Posso cancelar quando quiser?</summary><p>Pode. O Premium é mensal, no cartão ou Pix, e o cancelamento vale a partir do ciclo seguinte. Sem multa e sem fidelidade.</p></details>
 </div>
 <div class="final-cta">
 <h2>Colou o set. Saiu a tracklist.</h2>
@@ -406,8 +406,7 @@ section{padding:44px 0 4px}.steps4,.plans,.features{grid-template-columns:1fr}
 
 <footer>
 <span class="brand"><span class="brand-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span>A Track do Set</span>
-<span>Nome provisório. Protótipo demonstrativo para validar interesse. Nenhum botão salva de verdade ainda.</span>
-<span>Versão 0.2 · atualizado em 20 de dezembro de 2026</span>
+<span>Versão 0.3 · atualizado em 20 de dezembro de 2026</span>
 </footer>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
